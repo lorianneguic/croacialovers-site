@@ -229,6 +229,16 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .month ul { margin: 0 0 24px; padding-left: 1.1rem; display: grid; gap: 6px; }
 .month .credit { font-size: .78rem; color: var(--ink-soft); margin-top: 8px; }
 @media (max-width: 860px) { .month { grid-template-columns: 1fr; } }
+.month-head { margin-bottom: 28px; }
+.month-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.past { margin-top: 44px; }
+.past h3 { font-size: 1.3rem; font-weight: 800; margin: 0 0 16px; }
+.past-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.past-card { display: grid; gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 10px 10px 14px; text-decoration: none; color: var(--ink); min-width: 0; }
+.past-card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; margin-bottom: 6px; transition: transform .3s ease; }
+.past-card:hover img { transform: scale(1.03); }
+.past-month { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+.past-name { font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
 
 /* libros */
 .books { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 34px; }
@@ -373,7 +383,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="nav-play" href="#juegos">🎮 Juegos gratis</a>
     <a href="#libros">Libros</a>
     <a href="#videos">Videos</a>
-    <a href="#lugar-del-mes">Lugar del mes</a>
+    <a href="#lugar-del-mes">Destinos del mes</a>
     <a href="#quien">Quién soy</a>
     <a href="#aprende">Qué aprendes</a>
     <a href="#redes">Dónde encontrarme</a>
@@ -671,13 +681,17 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   </section>
 
   <section class="block learn" id="lugar-del-mes">
+    <div class="wrap month-head">
+      <span class="eyebrow">Destinos del mes</span>
+      <h2>Un lugar de Croacia cada mes</h2>
+    </div>
     <div class="wrap month">
       <div>
         <a class="month-img" href="/adviento-zagreb/"><img src="/img/adviento-zagreb/portada.jpg" alt="Tranvías azules en una calle del centro de Zagreb decorada con luces de Navidad" width="1600" height="1066" loading="lazy"><span class="tag">Diciembre 2026</span></a>
         <p class="credit">Foto: odalv / Unsplash</p>
       </div>
       <div>
-        <span class="eyebrow">Lugar del mes</span>
+        <span class="eyebrow">Destino de este mes</span>
         <h2>Adviento en Zagreb</h2>
         <p>Del 28 de noviembre al 7 de enero, la capital de Croacia se llena de luces, música, vino caliente y fritule. Descubre qué ver y aprende las frases navideñas en croata.</p>
         <ul>
@@ -686,6 +700,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <li>Lo que comen y beben los locales: kuhano vino, fritule y štrukli</li>
         </ul>
         <a class="btn primary" href="/adviento-zagreb/">Ver el Adviento en Zagreb</a>
+      </div>
+    </div>
+    <div class="wrap past">
+      <h3>Destinos anteriores</h3>
+      <div class="past-grid">
+        <a class="past-card" href="/dubrovnik/"><img src="/img/dubrovnik/portada.jpg" alt="La ciudad vieja de Dubrovnik con sus murallas, el puerto antiguo y la playa Banje frente al mar turquesa" width="1600" height="1064" loading="lazy"><span class="past-month">Noviembre 2026</span><span class="past-name">Dubrovnik</span></a>
+        <a class="past-card" href="/split/"><img src="/img/split/riva-aerea.jpg" alt="Vista aérea de Split, Croacia: la Riva con palmeras, el puerto y el campanario de San Duje" width="1600" height="1066" loading="lazy"><span class="past-month">Octubre 2026</span><span class="past-name">Split</span></a>
       </div>
     </div>
   </section>
