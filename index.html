@@ -358,7 +358,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .cap-gift ul { margin:8px 0 0; padding:0; list-style:none; display:grid; gap:4px; }
 /* diccionario destacado */
 .dic { background:#fff; padding-block:clamp(26px,4vw,44px); border-bottom:1px solid var(--line); }
-.giftband { position: relative; overflow: hidden; color: #fff; padding-block: clamp(32px, 5vw, 60px);
+.giftband { position: relative; overflow: hidden; color: #fff; padding-block: clamp(48px, 8vw, 100px);
   background:
     radial-gradient(circle at 8% 20%, rgba(255,255,255,.55) 0 2px, transparent 3px),
     radial-gradient(circle at 22% 70%, rgba(255,255,255,.4) 0 1.5px, transparent 2.5px),
@@ -372,22 +372,22 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .giftband::before, .giftband::after { content: "❄"; position: absolute; color: rgba(255,255,255,.12); font-size: 9rem; line-height: 1; pointer-events: none; }
 .giftband::before { top: -30px; left: -20px; }
 .giftband::after { bottom: -40px; right: 4%; font-size: 7rem; }
-.gb-in { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(20px, 4vw, 48px); align-items: center; }
-.gb-eye { display: inline-block; background: #d4a72c; color: #2b1416; font-family: var(--display); font-weight: 800; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; }
-.gb-txt h2 { color: #fff; font-size: clamp(1.7rem, 3.6vw, 2.5rem); margin: 12px 0 10px; }
+.gb-in { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.gb-eye { display: inline-block; background: #d4a72c; color: #2b1416; font-family: var(--display); font-weight: 800; font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; padding: 8px 18px; border-radius: 999px; }
+.gb-txt h2 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 16px 0 16px; }
 .gb-txt h2 em { font-style: normal; color: #ffd666; }
-.gb-txt p { margin: 0; color: #e3f1e8; font-size: 1.08rem; }
+.gb-txt p { margin: 0; color: #e3f1e8; font-size: clamp(1.1rem, 1.8vw, 1.3rem); }
 .gb-txt p b { color: #fff; }
-.gb-deco { font-size: 1.6rem; letter-spacing: .3em; margin-top: 14px; }
-.gb-books { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.gb-book { position: relative; display: grid; gap: 2px; background: #fff; border: 3px solid #d4a72c; border-radius: 16px; padding: 10px 10px 14px; text-decoration: none; color: var(--ink); box-shadow: 0 22px 40px -22px rgba(0,0,0,.7); transition: transform .2s; min-width: 0; }
-.gb-book::before { content: "🎀"; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 1.8rem; }
+.gb-deco { font-size: 2.2rem; letter-spacing: .3em; margin-top: 14px; }
+.gb-books { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 28px); }
+.gb-book { position: relative; display: grid; gap: 2px; background: #fff; border: 3px solid #d4a72c; border-radius: 16px; padding: 12px 12px 18px; text-decoration: none; color: var(--ink); box-shadow: 0 22px 40px -22px rgba(0,0,0,.7); transition: transform .2s; min-width: 0; }
+.gb-book::before { content: "🎀"; position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-size: 2.4rem; }
 .gb-book:hover { transform: translateY(-4px) rotate(-1deg); }
 .gb-book img { display: block; width: 100%; height: auto; border-radius: 8px; margin-bottom: 8px; }
-.gb-lang { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
-.gb-name { font-family: var(--display); font-weight: 700; font-size: 1rem; line-height: 1.2; }
-.gb-price { font-weight: 700; color: #0f4d32; font-size: .95rem; }
-@media (max-width: 760px) { .gb-in { grid-template-columns: 1fr; text-align: center; } .gb-books { max-width: 420px; margin: 8px auto 0; } }
+.gb-lang { font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
+.gb-name { font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
+.gb-price { font-weight: 800; color: #0f4d32; font-size: 1.15rem; }
+@media (max-width: 760px) { .gb-in { grid-template-columns: 1fr; text-align: center; } .gb-books { max-width: 520px; margin: 12px auto 0; } }
 .dic-in { display:grid; grid-template-columns:minmax(180px,280px) 1fr; gap:clamp(20px,4vw,48px); align-items:center; }
 .dic-cv { position:relative; display:block; border-radius:16px; overflow:hidden; box-shadow:0 22px 44px -22px rgba(0,0,0,.55); transition:transform .2s; }
 .dic-cv:hover { transform:translateY(-4px) rotate(-1deg); }
