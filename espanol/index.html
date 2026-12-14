@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Španjolski"><meta name="theme-color" content="#c60b1e">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Učim španjolski</title>
 <meta name="claude:search" content="Igra za učenje španjolskog jezika za govornike hrvatskog, od samih početaka. Lekcije s pozdravima, brojevima, bojama, obitelji, hranom, životinjama i osnovnim frazama, s karticama, kvizom i spajanjem parova te izgovorom na španjolskom. A beginner Spanish vocabulary game for Croatian speakers, similar to flashcard apps like Duolingo.">
@@ -28,12 +29,13 @@ header{background:var(--red);color:#fff;padding:18px 16px 22px}
 .flags{font-size:38px;line-height:1}
 header h1{font-size:clamp(32px,6vw,48px);font-weight:700}
 header p{margin:4px 0 0;color:#ffe9a8;font-weight:600}
+.inst{margin-left:auto;background:#fff;color:var(--red);border-radius:999px;padding:8px 16px;font-weight:800}.inst+.stars{margin-left:0}
 .stars{margin-left:auto;background:var(--yel);color:#2a1606;border-radius:999px;padding:8px 16px;font-family:Fredoka;font-weight:700;font-size:20px}
 </style>
 <header><div class="hd">
  <div class="flags" aria-hidden="true">🇭🇷→🇪🇸</div>
  <div><h1>Učim španjolski</h1><p>Španjolski od samog početka, korak po korak</p></div>
- <div class="stars" id="tot" aria-label="Ukupno zvjezdica">⭐ 0</div>
+ <button class="inst" id="inst" hidden>📲 Instaliraj</button><div class="stars" id="tot" aria-label="Ukupno zvjezdica">⭐ 0</div>
 </div></header>
 
 <style>
@@ -261,6 +263,10 @@ function parovi(l,st,i){
 }
 
 home();
+let dp=null;const ib=document.getElementById('inst');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.hidden=false});
+ib.onclick=()=>{if(!dp)return;dp.prompt();dp.userChoice.then(()=>{dp=null;ib.hidden=true})};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
 </script>
 </body>
