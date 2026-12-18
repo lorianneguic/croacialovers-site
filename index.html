@@ -400,6 +400,18 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .dic-price s { color:var(--ink-soft); font-size:1.1rem; }
 .dic-price b { color:var(--red); font-family:var(--display); font-size:2rem; }
 @media (max-width:640px) { .dic-in { grid-template-columns:1fr; } .dic-cv { max-width:240px; margin:0 auto; } }
+
+/* banderas como imagen (Windows no muestra banderas emoji) */
+img.flag { display: inline-block; width: 1em; height: 1em; vertical-align: -.12em; margin: 0 .05em; }
+/* botón de menú en celular */
+.menu-btn { display: none; font: inherit; font-weight: 700; font-size: .95rem; background: var(--red); color: #fff; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+@media (max-width: 860px) {
+  .top { position: relative; }
+  .menu-btn { display: inline-block; }
+  .top nav.open { display: flex; flex-direction: column; gap: 4px; position: absolute; top: 100%; right: 16px; z-index: 50; background: #fff; padding: 10px 6px; border-radius: 14px; box-shadow: 0 16px 40px -12px rgba(18,35,59,.35); min-width: 220px; }
+  .top nav.open a { padding: 10px 14px; border-radius: 10px; }
+  .top nav.open a.nav-play { align-self: flex-start; margin: 4px 8px; }
+}
 </style>
 
 </head>
@@ -409,7 +421,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <img class="logo" src="logo.png" alt="Logo de Croacia Lovers" width="48" height="48">
     Croacia Lovers
   </a>
-  <nav aria-label="Secciones">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">☰ Menú</button>
+  <nav id="menu" aria-label="Secciones">
     <a href="/aprender-croata/">Aprender croata</a>
     <a href="#diccionario">Diccionario</a>
     <a class="nav-play" href="#juegos">🎮 Juegos gratis</a>
@@ -438,12 +451,44 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
   </section>
 
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow">Croata para hispanohablantes</span>
+      <h1>Aprende croata en español, <em>desde cero.</em></h1>
+      <p class="lead">Clases gratuitas para quienes llevan Croacia en la sangre o en el apellido. Frases que se usan de verdad, pronunciación explicada paso a paso y cultura croata, para hablar con tu familia y llegar a Croacia sintiéndote en casa.</p>
+      <div class="ctas">
+        <a class="btn primary" href="https://www.youtube.com/@croacia_lovers" target="_blank" rel="me noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-3.2.5-4.8s-.1-3.2-.5-4.8ZM9.7 15.1V8.9l5.6 3.1-5.6 3.1Z"/></svg>
+          Ver las clases en YouTube
+        </a>
+        <a class="btn ghost" href="https://www.instagram.com/croacia_lovers/" target="_blank" rel="me noopener">Seguir en Instagram</a>
+      </div>
+    </div>
+    <div class="board-wrap">
+      <div class="pomalo">
+        <div class="pomalo-in">
+          <span class="eyebrow">Una palabra de Dalmacia</span>
+          <p class="pw" lang="hr">Pomalo.</p>
+          <p class="pm">Despacio, sin apuro, paso a paso. Así se vive en la costa croata y así aprendes croata aquí.</p>
+        </div>
+      </div>
+      <img class="stamp" src="logo.png" alt="" aria-hidden="true" width="150" height="150">
+    </div>
+  </div>
+
+  <div class="motto">
+    <div class="wrap">
+      <p>En Croacia Lovers siempre aprendes algo nuevo.</p>
+      <span>Vidimo se! · Nos vemos</span>
+    </div>
+  </div>
+
   <section class="dic" id="capitulo-1" aria-label="Libro Aprende Croata fácil, Capítulo 1">
     <div class="wrap dic-in">
       <a class="dic-cv" href="/libros/aprende-croata-capitulo-1/"><img src="libros/aprende-croata-capitulo-1/portada.webp" alt="Portada del libro Aprende Croata fácil, Capítulo 1, de Lorianne Guić" width="600" height="857" loading="lazy"><span class="new">Nuevo</span></a>
       <div class="dic-txt">
         <span class="eyebrow">Nuevo · libro impreso a color · en Amazon</span>
-        <h2>Libro Aprende Croata fácil<br>Capítulo 1 🇭🇷✏️</h2>
+        <h2>Libro Aprende Croata fácil<br>Capítulo 1 <img class="flag" src="/img/flags/hr.svg" alt="bandera de Croacia" width="20" height="20"> ✏️</h2>
         <p class="dic-sub">Croata desde cero, explicado en español. 72 páginas con ilustraciones, ejercicios y soluciones.</p>
         <ul>
           <li>🔤 Abecedario, saludos, números y vocabulario ilustrado</li>
@@ -465,7 +510,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <a class="dic-cv" href="/libros/learn-croatian-book-1/"><img src="libros/learn-croatian-book-1/cover.webp" alt="Portada del libro Learn Croatian for Beginners, Book 1, de Lorianne Guić" width="600" height="857" loading="lazy"><span class="new">Nuevo</span></a>
       <div class="dic-txt">
         <span class="eyebrow">Nuevo · edición en inglés · en Amazon</span>
-        <h2>Learn Croatian for Beginners<br>Book 1 🇭🇷</h2>
+        <h2>Learn Croatian for Beginners<br>Book 1 <img class="flag" src="/img/flags/hr.svg" alt="bandera de Croacia" width="20" height="20"></h2>
         <p class="dic-sub">El mismo curso, explicado en inglés. Ideal para amigos y familiares que hablan inglés. 72 páginas con ejercicios, soluciones y juegos con audio.</p>
         <ul>
           <li>🔤 The Croatian alphabet, greetings, numbers and everyday phrases</li>
@@ -491,7 +536,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <li>📚 Traducción, género y tipo de palabra</li>
           <li>📱 Diseñado para celular y tablet · 💻 versión web incluida</li>
         </ul>
-        <div class="dic-buy"><span class="dic-price"><s>$19,90</s> <b>$14,99</b></span><a class="btn primary" href="https://payhip.com/b/fzVgp" target="_blank" rel="noopener">Comprar</a></div>
+        <div class="dic-buy"><span class="dic-price"><s>US$19,90</s> <b>US$14,99</b></span><a class="btn primary" href="https://payhip.com/b/fzVgp" target="_blank" rel="noopener">Comprar</a></div>
       </div>
     </div>
   </section>
@@ -571,75 +616,30 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="shop-head">
         <div>
           <span class="eyebrow">Libros para niños · con audio</span>
-          <h2>Aprende croata con Rubia 🐱🇭🇷</h2>
+          <h2>Aprende croata con Rubia 🐱<img class="flag" src="/img/flags/hr.svg" alt="bandera de Croacia" width="20" height="20"></h2>
           <p>Ebooks con 12 palabras en croata, audio en cada página, diploma y cuaderno de actividades de regalo. Para niños de 6 a 8 años.</p>
         </div>
       </div>
       <div class="shelf">
         <article class="bk">
           <a class="cv" href="https://payhip.com/b/n4NZg" target="_blank" rel="noopener"><img src="rubia/payhip-zv/1-portada.jpg" alt="Portada del ebook Životinje, los animales en croata con Rubia" width="1600" height="900" loading="lazy"><span class="new">Nuevo</span></a>
-          <span class="lang">🇪🇸 En español</span>
+          <span class="lang"><img class="flag" src="/img/flags/es.svg" alt="" width="20" height="20"> En español</span>
           <h3>Los animales · Životinje</h3>
-          <div class="pr"><b>$7</b></div>
+          <div class="pr"><b>US$7</b></div>
           <a class="btn primary" href="https://payhip.com/b/n4NZg" target="_blank" rel="noopener">Comprar</a>
         </article>
         <article class="bk">
-          <a class="cv" href="https://payhip.com/b/mQasW" target="_blank" rel="noopener"><img src="rubia/payhip/1-portada.jpg" alt="Portada del ebook Halloween en croata con Rubia" width="1600" height="901" loading="lazy"></a>
-          <span class="lang">🇪🇸 En español</span>
-          <h3>Halloween · Noć vještica</h3>
-          <div class="pr"><b class="p-now">$5</b> <s class="p-old">$7</s> <small class="p-note">hasta el 31 de octubre</small></div>
-          <a class="btn primary" href="https://payhip.com/b/mQasW" target="_blank" rel="noopener">Comprar</a>
-        </article>
-        <article class="bk">
           <a class="cv" href="https://payhip.com/b/d1jph" target="_blank" rel="noopener"><img src="rubia/payhip-zv-en/1-cover.jpg" alt="Cover of the Animals ebook, Croatian for kids with Rubia" width="1600" height="900" loading="lazy"><span class="new">New</span></a>
-          <span class="lang">🇬🇧 In English</span>
+          <span class="lang"><img class="flag" src="/img/flags/gb.svg" alt="" width="20" height="20"> In English</span>
           <h3>Animals · Životinje</h3>
-          <div class="pr"><b>$7</b></div>
+          <div class="pr"><b>US$7</b></div>
           <a class="btn primary" href="https://payhip.com/b/d1jph" target="_blank" rel="noopener">Buy</a>
-        </article>
-        <article class="bk">
-          <a class="cv" href="https://payhip.com/b/qMg4D" target="_blank" rel="noopener"><img src="rubia/payhip-en/1-cover.jpg" alt="Cover of the Halloween ebook, Croatian for kids with Rubia" width="1600" height="901" loading="lazy"></a>
-          <span class="lang">🇬🇧 In English</span>
-          <h3>Halloween · Noć vještica</h3>
-          <div class="pr"><b class="p-now">$5</b> <s class="p-old">$7</s> <small class="p-note">until October 31</small></div>
-          <a class="btn primary" href="https://payhip.com/b/qMg4D" target="_blank" rel="noopener">Buy</a>
         </article>
       </div>
       <p class="shop-note">Pago seguro en Payhip · recibes el libro al instante en tu correo · <a href="/libros/croata-para-ninos/">Mira cómo es por dentro →</a></p>
     </div>
   </section>
 
-  <div class="wrap hero">
-    <div>
-      <span class="eyebrow">Croata para hispanohablantes</span>
-      <h1>Aprende croata en español, <em>desde cero.</em></h1>
-      <p class="lead">Clases gratuitas para quienes llevan Croacia en la sangre o en el apellido. Frases que se usan de verdad, pronunciación explicada paso a paso y cultura croata, para hablar con tu familia y llegar a Croacia sintiéndote en casa.</p>
-      <div class="ctas">
-        <a class="btn primary" href="https://www.youtube.com/@croacia_lovers" target="_blank" rel="me noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-3.2.5-4.8s-.1-3.2-.5-4.8ZM9.7 15.1V8.9l5.6 3.1-5.6 3.1Z"/></svg>
-          Ver las clases en YouTube
-        </a>
-        <a class="btn ghost" href="https://www.instagram.com/croacia_lovers/" target="_blank" rel="me noopener">Seguir en Instagram</a>
-      </div>
-    </div>
-    <div class="board-wrap">
-      <div class="pomalo">
-        <div class="pomalo-in">
-          <span class="eyebrow">Una palabra de Dalmacia</span>
-          <p class="pw" lang="hr">Pomalo.</p>
-          <p class="pm">Despacio, sin apuro, paso a paso. Así se vive en la costa croata y así aprendes croata aquí.</p>
-        </div>
-      </div>
-      <img class="stamp" src="logo.png" alt="" aria-hidden="true" width="150" height="150">
-    </div>
-  </div>
-
-  <div class="motto">
-    <div class="wrap">
-      <p>En Croacia Lovers siempre aprendes algo nuevo.</p>
-      <span>Vidimo se! · Nos vemos</span>
-    </div>
-  </div>
 
 
   <section class="block videos" id="videos" aria-roledescription="carrusel" aria-label="Últimos videos">
@@ -655,61 +655,55 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </div>
       </div>
       <div class="track" id="vtrack" tabindex="0">
-          <a class="vcard ebook" href="https://www.amazon.com/dp/B0HR656DRZ" target="_blank" rel="noopener">
-            <span class="thumb"><img src="libros/aprende-croata-capitulo-1/portada.webp" alt="Libro Aprende Croata fácil, Capítulo 1" loading="lazy" style="object-fit:contain"></span>
-            <span class="badge">📙 Nuevo · libro impreso</span>
-            <span class="vtitle">Aprende Croata fácil · Capítulo 1: croata desde cero en español ✏️</span>
-            <span class="vlink">Comprar en Amazon →</span>
-          </a>
           <a class="vcard ebook" href="https://payhip.com/b/fzVgp" target="_blank" rel="noopener">
             <span class="thumb"><img src="libros/diccionario/portada.webp" alt="Diccionario croata-español de 2.000 palabras con audio" loading="lazy" style="object-fit:contain"></span>
-            <span class="badge">📗 Nuevo · <s>$19,90</s> $14,99</span>
+            <span class="badge">📗 Nuevo · <s>US$19,90</s> US$14,99</span>
             <span class="vtitle">Diccionario croata-español: 2.000 palabras con audio 🔊</span>
             <span class="vlink">Comprar en Payhip →</span>
           </a>
           <a class="vcard ebook" href="https://payhip.com/b/n4NZg" target="_blank" rel="noopener">
             <span class="thumb"><img src="rubia/payhip-zv/1-portada.jpg" alt="Ebook Los animales en croata con Rubia" loading="lazy"></span>
-            <span class="badge">📘 Ebook nuevo · $7</span>
+            <span class="badge">📘 Ebook nuevo · US$7</span>
             <span class="vtitle">Croata para niños con Rubia: Los animales 🐾 (en español)</span>
             <span class="vlink">Comprar en Payhip →</span>
           </a>
           <a class="vcard" href="https://www.youtube.com/watch?v=ZoTLweUMddE" target="_blank" rel="noopener">
-            <span class="thumb"><img src="https://i.ytimg.com/vi/ZoTLweUMddE/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="dur">10:12</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+            <span class="thumb"><img src="https://i.ytimg.com/vi/ZoTLweUMddE/hqdefault.jpg" alt="Miniatura del video: 50 frases en croata: ¿cuántas aciertas? | Juego para practicar croata" loading="lazy" onerror="this.remove()"><span class="dur">10:12</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
             <span class="vtitle">50 frases en croata: ¿cuántas aciertas? | Juego para practicar croata</span>
             <span class="vlink">Ver en YouTube →</span>
           </a>
           <a class="vcard" href="https://www.youtube.com/watch?v=6XabfE56Wfo" target="_blank" rel="noopener">
-            <span class="thumb"><img src="https://i.ytimg.com/vi/6XabfE56Wfo/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="dur">18:31</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+            <span class="thumb"><img src="https://i.ytimg.com/vi/6XabfE56Wfo/hqdefault.jpg" alt="Miniatura del video: ¿Cuánto croata sabes realmente? ¡Ponte a prueba con este desafío!" loading="lazy" onerror="this.remove()"><span class="dur">18:31</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
             <span class="vtitle">¿Cuánto croata sabes realmente? ¡Ponte a prueba con este desafío!</span>
             <span class="vlink">Ver en YouTube →</span>
           </a>
           <a class="vcard" href="https://www.youtube.com/watch?v=nHap0MQhJt8" target="_blank" rel="noopener">
-            <span class="thumb"><img src="https://i.ytimg.com/vi/nHap0MQhJt8/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="dur">6:36</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+            <span class="thumb"><img src="https://i.ytimg.com/vi/nHap0MQhJt8/hqdefault.jpg" alt="Miniatura del video: ¿Sabes el opuesto? 48 palabras en croata | Desafío Espejo" loading="lazy" onerror="this.remove()"><span class="dur">6:36</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
             <span class="vtitle">¿Sabes el opuesto? 48 palabras en croata | Desafío Espejo</span>
             <span class="vlink">Ver en YouTube →</span>
           </a>
           <a class="vcard" href="https://www.youtube.com/watch?v=x7wszxIbDag" target="_blank" rel="noopener">
-            <span class="thumb"><img src="https://i.ytimg.com/vi/x7wszxIbDag/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="dur">26:11</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+            <span class="thumb"><img src="https://i.ytimg.com/vi/x7wszxIbDag/hqdefault.jpg" alt="Miniatura del video: 100 palabras básicas en croata | Aprende croata fácil" loading="lazy" onerror="this.remove()"><span class="dur">26:11</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
             <span class="vtitle">100 palabras básicas en croata | Aprende croata fácil</span>
             <span class="vlink">Ver en YouTube →</span>
           </a>
           <a class="vcard" href="https://www.youtube.com/watch?v=71NRnp1rwLg" target="_blank" rel="noopener">
-            <span class="thumb"><img src="https://i.ytimg.com/vi/71NRnp1rwLg/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="dur">18:40</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+            <span class="thumb"><img src="https://i.ytimg.com/vi/71NRnp1rwLg/hqdefault.jpg" alt="Miniatura del video: 100 palabras en croata para principiantes | Aprende croata fácil" loading="lazy" onerror="this.remove()"><span class="dur">18:40</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
             <span class="vtitle">100 palabras en croata para principiantes | Aprende croata fácil</span>
             <span class="vlink">Ver en YouTube →</span>
           </a>
           <a class="vcard" href="https://www.youtube.com/watch?v=3eYhrNxT6PM" target="_blank" rel="noopener">
-            <span class="thumb"><img src="https://i.ytimg.com/vi/3eYhrNxT6PM/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="dur">16:31</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+            <span class="thumb"><img src="https://i.ytimg.com/vi/3eYhrNxT6PM/hqdefault.jpg" alt="Miniatura del video: 200 frases en croata y el truco para crear cientos más" loading="lazy" onerror="this.remove()"><span class="dur">16:31</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
             <span class="vtitle">200 frases en croata y el truco para crear cientos más</span>
             <span class="vlink">Ver en YouTube →</span>
           </a>
           <a class="vcard" href="https://www.youtube.com/watch?v=_3zVM6xEkPE" target="_blank" rel="noopener">
-            <span class="thumb"><img src="https://i.ytimg.com/vi/_3zVM6xEkPE/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="dur">13:46</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+            <span class="thumb"><img src="https://i.ytimg.com/vi/_3zVM6xEkPE/hqdefault.jpg" alt="Miniatura del video: Aprende croata A1 en el ferry a Brač: diálogos reales con Stjepan y Hilda. Episodio 1" loading="lazy" onerror="this.remove()"><span class="dur">13:46</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
             <span class="vtitle">Aprende croata A1 en el ferry a Brač: diálogos reales con Stjepan y Hilda. Episodio 1</span>
             <span class="vlink">Ver en YouTube →</span>
           </a>
           <a class="vcard" href="https://www.youtube.com/watch?v=9BgmjhbHbvg" target="_blank" rel="noopener">
-            <span class="thumb"><img src="https://i.ytimg.com/vi/9BgmjhbHbvg/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="dur">26:36</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+            <span class="thumb"><img src="https://i.ytimg.com/vi/9BgmjhbHbvg/hqdefault.jpg" alt="Miniatura del video: 200 frases en croata | Idioma croata" loading="lazy" onerror="this.remove()"><span class="dur">26:36</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
             <span class="vtitle">200 frases en croata | Idioma croata</span>
             <span class="vlink">Ver en YouTube →</span>
           </a>
@@ -781,7 +775,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="topic"><h3><b>Biti</b> Gramática</h3><p>Género, plural y verbos básicos, sin clases eternas.</p></div>
         <div class="topic"><h3><b>Bok!</b> Frases</h3><p>Saludos, preguntas y conversaciones de la vida diaria.</p><p><a style="color: var(--red); font-weight: 600" href="/saludos-en-croata/">Saludos en croata →</a></p></div>
         <div class="topic"><h3><b>Fjaka</b> Cultura</h3><p>Tradiciones, fiestas y costumbres croatas.</p></div>
-        <div class="topic"><h3><b>Split</b> Viajes</h3><p>Split, Brač, Zadar, Omiš y Dubrovnik contados por quien vivió allí.</p><p><a style="color: var(--red); font-weight: 600" href="/frases-en-croata-para-viajar/">Frases para viajar →</a><br><a style="color: var(--red); font-weight: 600" href="/split/">Qué ver en Split →</a></p></div>
+        <div class="topic"><h3><b>Split</b> Viajes</h3><p>Split, Brač, Zadar, Omiš y Dubrovnik, con frases útiles para tu viaje.</p><p><a style="color: var(--red); font-weight: 600" href="/frases-en-croata-para-viajar/">Frases para viajar →</a><br><a style="color: var(--red); font-weight: 600" href="/split/">Qué ver en Split →</a></p></div>
       </div>
     </div>
   </section>
@@ -839,15 +833,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <span>En Croacia Lovers siempre aprendes algo nuevo. Vidimo se!</span>
   </div>
 </footer>
+<!-- Banderas: Twemoji (CC-BY 4.0) -->
 
 
 <script>
-// Después del 31 de octubre (hora Chile) se muestra solo el precio normal $7
-(function () {
-  if (Date.now() < Date.parse('2026-11-01T00:00:00-03:00')) return;
-  document.querySelectorAll('.p-now').forEach(function (e) { e.textContent = '$7'; });
-  document.querySelectorAll('.p-old, .p-note').forEach(function (e) { e.remove(); });
-})();
 (function () {
   var track = document.getElementById('vtrack');
   var dotsBox = document.getElementById('vdots');
@@ -878,6 +867,16 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(current() + 1); if (e.key === 'ArrowLeft') go(current() - 1); });
   window.addEventListener('resize', build);
   build();
+})();
+</script>
+<script>
+(function () {
+  var b = document.querySelector('.menu-btn'), n = document.getElementById('menu');
+  if (!b || !n) return;
+  function set(o) { n.classList.toggle('open', o); b.setAttribute('aria-expanded', o ? 'true' : 'false'); b.textContent = o ? '✕ Cerrar' : '☰ Menú'; }
+  b.addEventListener('click', function () { set(!n.classList.contains('open')); });
+  n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
 })();
 </script>
 </body>
