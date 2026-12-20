@@ -309,7 +309,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     conic-gradient(from 0deg at 50% 50%, #c8102e 0 25%, #b00d28 0 50%, #c8102e 0 75%, #b00d28 0) 0 0 / 56px 56px;
   padding-block: clamp(30px, 5vw, 56px);
 }
-.gband .eyebrow { color: #ffd666; }
+.gband .eyebrow { display: inline-block; background: #fff; color: var(--red); padding: 5px 14px; border-radius: 999px; box-shadow: 0 3px 10px rgba(0,0,0,.2); }
 .gband h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -.03em; margin: 8px 0 10px; }
 .gband h2 .spark { display: inline-block; animation: wiggle 2.4s ease-in-out infinite; }
 .play-head p { margin: 0; max-width: 40rem; font-size: 1.1rem; color: #ffe9ec; }
@@ -330,6 +330,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .game p { margin: 0; font-size: .92rem; color: var(--ink-soft); }
 .game .go { margin-top: auto; padding-top: 6px; }
 .game .go span { display: inline-block; background: var(--red); color: #fff; font-weight: 800; padding: 9px 18px; border-radius: 999px; animation: pulse 2.2s ease-in-out infinite; }
+.game.more .ico { display: grid; place-items: center; aspect-ratio: 4 / 5; font-size: 5.5rem; background: linear-gradient(160deg, #ffe9c7, #ffd0a8); }
+.game.more.guide .ico { background: linear-gradient(160deg, #e3ebfb, #c9d8f5); }
 .play-more { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .play-more a { background: #fff; color: var(--red); font-weight: 800; text-decoration: none; padding: 12px 20px; border-radius: 999px; }
 .play-more a.alt { background: transparent; color: #fff; border: 2px solid #fff; }
@@ -550,7 +552,6 @@ img.flag { display: inline-block; width: 1em; height: 1em; vertical-align: -.12e
       </div>
       <div class="play-row">
         <a class="game" href="/vocabulario/arma-oraciones/">
-          <span class="tag hot">🧩 Nuevo</span>
           <img src="/vocabulario/img/arma-oraciones-9x16.webp" alt="Lory de Croacia Lovers señalando palabras en croata frente a Split" width="720" height="1280" loading="lazy">
           <div class="in">
             <h3>Arma oraciones</h3>
@@ -559,7 +560,6 @@ img.flag { display: inline-block; width: 1em; height: 1em; vertical-align: -.12e
           </div>
         </a>
         <a class="game" href="/vocabulario/croata-practico/">
-          <span class="tag">Grandes</span>
           <img src="/vocabulario/img/lory-libro-9x16.webp" alt="Lory de Croacia Lovers leyendo un libro mágico" width="720" height="1280" loading="lazy">
           <div class="in">
             <h3>Croata práctico</h3>
@@ -568,7 +568,6 @@ img.flag { display: inline-block; width: 1em; height: 1em; vertical-align: -.12e
           </div>
         </a>
         <a class="game" href="/vocabulario/presentate-en-croata/">
-          <span class="tag">Grandes</span>
           <img src="/vocabulario/img/presentate-9x16.webp" alt="Lory de Croacia Lovers saludando en la Riva de Split" width="720" height="1280" loading="lazy">
           <div class="in">
             <h3>Preséntate en croata</h3>
@@ -577,7 +576,6 @@ img.flag { display: inline-block; width: 1em; height: 1em; vertical-align: -.12e
           </div>
         </a>
         <a class="game" href="/vocabulario/100-palabras/">
-          <span class="tag hot">✨ Nuevo</span>
           <img src="/vocabulario/img/cien-palabras-9x16.webp" alt="Lory de Croacia Lovers sonriendo frente a Dubrovnik" width="720" height="1280" loading="lazy">
           <div class="in">
             <h3>100 palabras y 100 frases</h3>
@@ -586,16 +584,14 @@ img.flag { display: inline-block; width: 1em; height: 1em; vertical-align: -.12e
           </div>
         </a>
         <a class="game" href="/vocabulario/opuestos/">
-          <span class="tag hot">⚡ Nuevo</span>
           <img src="/vocabulario/img/opuestos-9x16.webp" alt="Lory de Croacia Lovers con un espejo, de día y de noche" width="720" height="1280" loading="lazy">
           <div class="in">
             <h3>El Espejo Croata</h3>
-            <p>48 opuestos: dan y noć, velik y malen… ¡y el rayo!</p>
+            <p>¿Sabes el opuesto? 48 palabras: dan y noć, velik y malen… ¡y el rayo!</p>
             <div class="go"><span>▶ Jugar</span></div>
           </div>
         </a>
         <a class="game" href="/vocabulario/50-frases/">
-          <span class="tag hot">⏱️ Nuevo</span>
           <img src="/vocabulario/img/50-frases-9x16.webp" alt="Lory de Croacia Lovers con sombrero frente al mar de Croacia" width="720" height="1280" loading="lazy">
           <div class="in">
             <h3>50 frases</h3>
@@ -603,10 +599,22 @@ img.flag { display: inline-block; width: 1em; height: 1em; vertical-align: -.12e
             <div class="go"><span>▶ Jugar</span></div>
           </div>
         </a>
-      </div>
-      <div class="play-more">
-        <a href="/vocabulario/">🎮 Ver todos los juegos</a>
-        <a class="alt" href="/aprender-croata/">📖 Guía: aprender croata desde cero</a>
+        <a class="game more" href="/vocabulario/">
+          <span class="ico" aria-hidden="true">🎮</span>
+          <div class="in">
+            <h3>Todos los juegos</h3>
+            <p>Mira la lista completa y elige con cuál practicar hoy.</p>
+            <div class="go"><span>Ver juegos →</span></div>
+          </div>
+        </a>
+        <a class="game more guide" href="/aprender-croata/">
+          <span class="ico" aria-hidden="true">📖</span>
+          <div class="in">
+            <h3>Aprender croata desde cero</h3>
+            <p>La guía paso a paso: por dónde empezar y qué practicar.</p>
+            <div class="go"><span>Leer la guía →</span></div>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -729,9 +737,9 @@ img.flag { display: inline-block; width: 1em; height: 1em; vertical-align: -.12e
         <ul>
           <li>La plaza Ban Jelačić y el parque Zrinjevac</li>
           <li>La pista de hielo frente al Pabellón del Arte</li>
-          <li>Lo que comen y beben los locales: kuhano vino, fritule y štrukli</li>
+          <li>Lo que comen y beben los locales: kuhano vino (vino caliente), fritule (buñuelos) y štrukli (masa rellena de queso)</li>
         </ul>
-        <a class="btn primary" href="/adviento-zagreb/">Ver el Adviento en Zagreb</a>
+        <a class="btn primary" href="/adviento-zagreb/">Descubre el Adviento y sus frases</a>
       </div>
     </div>
     <div class="wrap past">
