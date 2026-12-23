@@ -48,8 +48,12 @@
     "Lorianne Guic",
     "Lory Guic"
    ],
-   "jobTitle": "Escritora y autora del podcast Aprende Croata con Croacia Lovers",
-   "description": "Escritora chilena-croata de cuentos infantiles y libros para aprender croata.",
+   "jobTitle": [
+    "Escritora",
+    "Autora de podcast",
+    "Creadora de contenido en YouTube"
+   ],
+   "description": "Escritora chilena-croata de cuentos infantiles y libros para aprender croata, autora de podcast y creadora del canal de YouTube Croata en Español.",
    "url": "https://croacialovers.com/lorianne-guic/",
    "image": "https://croacialovers.com/lorianne-guic/lorianne-guic.jpg",
    "worksFor": {
@@ -58,9 +62,12 @@
    "sameAs": [
     "https://www.amazon.com/author/lorianneguic",
     "https://cuentosalaorden.com/",
+    "https://www.youtube.com/@croacia_lovers",
+    "https://open.spotify.com/show/5lihqqVQ45qkGrUpDNmEb3",
     "https://www.instagram.com/croacia_lovers/",
     "https://www.instagram.com/cuentosalaorden/",
-    "https://www.youtube.com/@croacia_lovers",
+    "https://www.tiktok.com/@croacia_lovers",
+    "https://www.facebook.com/profile.php?id=61580747529410",
     "https://www.pinterest.com/lorianneguic/"
    ]
   },
@@ -95,6 +102,62 @@
    "inLanguage": "en",
    "url": "https://croacialovers.com/libros/learn-croatian-book-1/",
    "sameAs": "https://www.amazon.com/dp/B0HTM5GQS5"
+  },
+  {
+   "@type": "Book",
+   "name": "El puente de la amistad",
+   "author": {
+    "@id": "https://croacialovers.com/#lory"
+   },
+   "inLanguage": "es",
+   "isPartOf": {
+    "@type": "BookSeries",
+    "name": "Los amigos del bosque"
+   },
+   "image": "https://croacialovers.com/lorianne-guic/puente-de-la-amistad.jpg",
+   "sameAs": "https://www.amazon.com/dp/B0HRYHWPF7"
+  },
+  {
+   "@type": "Book",
+   "name": "Rubia y el portal de los dinosaurios",
+   "author": {
+    "@id": "https://croacialovers.com/#lory"
+   },
+   "inLanguage": "es",
+   "isPartOf": {
+    "@type": "BookSeries",
+    "name": "Las aventuras de Rubia"
+   },
+   "image": "https://croacialovers.com/lorianne-guic/rubia-dinosaurios.jpg",
+   "sameAs": "https://www.amazon.com/dp/B0HS71RVBG"
+  },
+  {
+   "@type": "Book",
+   "name": "Rubia y el viaje a las estrellas",
+   "author": {
+    "@id": "https://croacialovers.com/#lory"
+   },
+   "inLanguage": "es",
+   "isPartOf": {
+    "@type": "BookSeries",
+    "name": "Las aventuras de Rubia"
+   },
+   "image": "https://croacialovers.com/lorianne-guic/rubia-estrellas.jpg",
+   "sameAs": "https://www.amazon.com/dp/B0HSSM1BL4"
+  },
+  {
+   "@type": "Book",
+   "name": "La gatita Rubia y el monito perdido",
+   "author": {
+    "@id": "https://croacialovers.com/#lory"
+   },
+   "inLanguage": "es",
+   "isPartOf": {
+    "@type": "BookSeries",
+    "name": "Las aventuras de Rubia"
+   },
+   "image": "https://croacialovers.com/lorianne-guic/rubia-monito.jpg",
+   "sameAs": "https://www.amazon.com/dp/B0HVW9YN9V"
   }
  ]
 }
@@ -132,7 +195,9 @@ h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;letter-spacing:-.035em}
 .lk{color:var(--red);font-weight:700}
 .kids{background:var(--paper);border-top:1px solid var(--line)} .kids p{max-width:38rem}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:.92rem} footer .wrap{padding-block:26px 36px}
-@media(max-width:760px){.hero,.bk{grid-template-columns:minmax(0,1fr)}.hero>img{max-width:280px}.pod .wrap{grid-template-columns:minmax(0,1fr)}.pod img{width:110px}.bk article{grid-template-columns:110px minmax(0,1fr)}}
+.kd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin:28px 0 32px} .kd img{border-radius:8px;width:100%} .kd h3{font-size:1.2rem;margin-top:14px} .kd p{margin:6px 0 8px;color:var(--soft)}
+.redes{padding-block:clamp(44px,6vw,72px)} .redes h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-.025em} .redes ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 26px} .redes a{color:var(--red);font-weight:700;display:block} .redes span{color:var(--soft)}
+@media(max-width:760px){.kd,.redes ul{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.bk{grid-template-columns:minmax(0,1fr)}.hero>img{max-width:280px}.pod .wrap{grid-template-columns:minmax(0,1fr)}.pod img{width:110px}.bk article{grid-template-columns:110px minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -166,7 +231,23 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:.92rem} foot
   </div>
   <div class="btns" style="margin-top:32px"><a class="btn on" href="https://www.amazon.com/author/lorianneguic" target="_blank" rel="me noopener">Ver mi página de autora en Amazon</a></div>
 </div></section>
-<section class="kids"><div class="wrap"><h2>Cuentos infantiles</h2><p>En Cuentos a la orden, Lorianne Guic escribe historias ilustradas para niños de 4 a 7 años, como «El puente de la amistad», de la colección Los amigos del bosque.</p><div class="btns"><a class="btn on" href="https://cuentosalaorden.com/">Ir a Cuentos a la orden</a></div></div></section>
+<section class="kids"><div class="wrap"><h2>Cuentos infantiles</h2><p>En Cuentos a la orden, Lorianne Guic escribe historias ilustradas para niños de 4 a 7 años, con dos colecciones: Los amigos del bosque y Las aventuras de Rubia.</p>
+  <div class="kd">
+    <article><a href="https://www.amazon.com/dp/B0HRYHWPF7" target="_blank" rel="noopener"><img src="puente-de-la-amistad.jpg" alt="Portada de El puente de la amistad, cuento infantil de Lorianne Guic" width="500" height="500" loading="lazy"></a><h3>El puente de la amistad</h3><p>Los amigos del bosque</p><a class="lk" href="https://www.amazon.com/dp/B0HRYHWPF7" target="_blank" rel="noopener">Ver en Amazon</a></article>
+    <article><a href="https://www.amazon.com/dp/B0HS71RVBG" target="_blank" rel="noopener"><img src="rubia-dinosaurios.jpg" alt="Portada de Rubia y el portal de los dinosaurios, cuento infantil de Lorianne Guic" width="500" height="500" loading="lazy"></a><h3>Rubia y el portal de los dinosaurios</h3><p>Las aventuras de Rubia</p><a class="lk" href="https://www.amazon.com/dp/B0HS71RVBG" target="_blank" rel="noopener">Ver en Amazon</a></article>
+    <article><a href="https://www.amazon.com/dp/B0HSSM1BL4" target="_blank" rel="noopener"><img src="rubia-estrellas.jpg" alt="Portada de Rubia y el viaje a las estrellas, cuento infantil de Lorianne Guic" width="500" height="500" loading="lazy"></a><h3>Rubia y el viaje a las estrellas</h3><p>Las aventuras de Rubia</p><a class="lk" href="https://www.amazon.com/dp/B0HSSM1BL4" target="_blank" rel="noopener">Ver en Amazon</a></article>
+    <article><a href="https://www.amazon.com/dp/B0HVW9YN9V" target="_blank" rel="noopener"><img src="rubia-monito.jpg" alt="Portada de La gatita Rubia y el monito perdido, cuento infantil de Lorianne Guic" width="500" height="500" loading="lazy"></a><h3>La gatita Rubia y el monito perdido</h3><p>Las aventuras de Rubia</p><a class="lk" href="https://www.amazon.com/dp/B0HVW9YN9V" target="_blank" rel="noopener">Ver en Amazon</a></article>
+  </div><div class="btns"><a class="btn on" href="https://cuentosalaorden.com/">Ir a Cuentos a la orden</a></div></div></section>
+<section class="redes"><div class="wrap"><h2>Lorianne Guic en internet</h2><ul>
+    <li><a href="https://www.youtube.com/@croacia_lovers" target="_blank" rel="me noopener">YouTube</a><span>Croata en Español</span></li>
+    <li><a href="https://www.instagram.com/croacia_lovers/" target="_blank" rel="me noopener">Instagram</a><span>@croacia_lovers</span></li>
+    <li><a href="https://www.instagram.com/cuentosalaorden/" target="_blank" rel="me noopener">Instagram</a><span>@cuentosalaorden</span></li>
+    <li><a href="https://open.spotify.com/show/5lihqqVQ45qkGrUpDNmEb3" target="_blank" rel="me noopener">Spotify</a><span>Podcast Croacia Lovers</span></li>
+    <li><a href="https://www.amazon.com/dp/B0GJV126QT" target="_blank" rel="me noopener">Amazon Music</a><span>Podcast Croacia Lovers</span></li>
+    <li><a href="https://www.tiktok.com/@croacia_lovers" target="_blank" rel="me noopener">TikTok</a><span>@croacia_lovers</span></li>
+    <li><a href="https://www.facebook.com/profile.php?id=61580747529410" target="_blank" rel="me noopener">Facebook</a><span>Croacia Lovers</span></li>
+    <li><a href="https://www.pinterest.com/lorianneguic/" target="_blank" rel="me noopener">Pinterest</a><span>Lorianne Guic</span></li>
+  </ul></div></section>
 </main>
 <footer><div class="wrap">© 2026 Croacia Lovers · Lorianne Guić · Santiago de Chile · <a href="mailto:croacialovers@gmail.com">croacialovers@gmail.com</a></div></footer>
 </body>
