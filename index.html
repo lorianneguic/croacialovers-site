@@ -23,9 +23,9 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Croacia Lovers">
 <meta property="og:title" content="Croacia Lovers | Aprende croata en español desde cero">
-<meta property="og:description" content="Clases gratuitas de croata para hispanohablantes, creadas por Lory Guic.">
+<meta property="og:description" content="Clases gratuitas de croata para hispanohablantes, creadas por la escritora Lorianne Guic.">
 <meta property="og:url" content="https://croacialovers.com/">
-<meta property="og:image" content="https://croacialovers.com/lory-split.jpg">
+<meta property="og:image" content="https://croacialovers.com/lorianne-guic/lorianne-guic.jpg">
 <meta property="og:locale" content="es_CL">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,6 +146,15 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; text-wrap: balance;
 .sq:nth-child(odd) { background: var(--red); color: #fff; }
 .sq small { position: absolute; bottom: 8%; left: 0; right: 0; text-align: center; font-family: var(--body); font-weight: 500; font-size: clamp(.55rem, 1.05vw, .72rem); letter-spacing: .02em; opacity: .85; padding-inline: 4px; }
 .board-note { margin-top: 12px; font-size: .9rem; color: var(--ink-soft); }
+
+/* autora, primero en la portada */
+.autora { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: center; padding-block: 16px 44px; }
+.autora img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.autora h2 { font-size: clamp(2.3rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -.035em; }
+.autora p { margin: 0 0 12px; max-width: 42rem; }
+.autora .rol { font-family: var(--display); font-weight: 700; font-size: 1.2rem; color: var(--red); margin: 8px 0 14px; }
+.autora .mas { color: var(--red); font-weight: 700; }
+@media (max-width: 640px) { .autora { grid-template-columns: minmax(0, 1fr); } .autora img { max-width: 220px; } }
 
 /* lema */
 .motto { background: var(--red); color: #ffffff; }
@@ -454,6 +463,16 @@ img.flag { display: inline-block; width: 1em; height: 1em; vertical-align: -.12e
 </header>
 
 <main id="inicio">
+  <section class="wrap autora" id="quien">
+    <img src="/lorianne-guic/lorianne-guic.jpg" alt="Lorianne Guic, escritora y autora del podcast Aprende Croata con Croacia Lovers" width="1000" height="1000">
+    <div>
+      <h2>Lorianne Guić</h2>
+      <p class="rol">Escritora y autora de podcast</p>
+      <p>Lorianne Guic es una escritora chilena-croata de cuentos infantiles y libros para aprender idiomas. Es autora de «Aprende Croata fácil», de «Learn Croatian for Beginners» y del podcast «Aprende Croata con Croacia Lovers», en <a href="https://open.spotify.com/show/5lihqqVQ45qkGrUpDNmEb3" target="_blank" rel="noopener">Spotify</a> y <a href="https://www.amazon.com/dp/B0GJV126QT" target="_blank" rel="noopener">Amazon</a>.</p>
+      <p>Nieta de un croata nacido en Milna, en la isla de Brač, estudió lengua y cultura croatas en Split en 2025 con una beca del Estado croata. De esa experiencia nació Croacia Lovers.</p>
+      <p><a class="mas" href="/lorianne-guic/">Conoce sus libros y su podcast</a></p>
+    </div>
+  </section>
   <section class="giftband" id="regalo" aria-label="Regala un libro de croata">
     <div class="wrap gb-in">
       <div class="gb-txt">
@@ -714,29 +733,6 @@ img.flag { display: inline-block; width: 1em; height: 1em; vertical-align: -.12e
       <div class="past-grid">
         <a class="past-card" href="/dubrovnik/"><img src="/img/dubrovnik/portada.jpg" alt="La ciudad vieja de Dubrovnik con sus murallas, el puerto antiguo y la playa Banje frente al mar turquesa" width="1600" height="1064" loading="lazy"><span class="past-month">Noviembre 2026</span><span class="past-name">Dubrovnik</span></a>
         <a class="past-card" href="/split/"><img src="/img/split/riva-aerea.jpg" alt="Vista aérea de Split, Croacia: la Riva con palmeras, el puerto y el campanario de San Duje" width="1600" height="1066" loading="lazy"><span class="past-month">Octubre 2026</span><span class="past-name">Split</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="quien">
-    <div class="wrap about">
-      <figure class="photo">
-        <img src="lory-split.jpg" alt="Lory Guic, creadora de Croacia Lovers, frente a la Facultad de Filosofía de la Universidad de Split" width="1200" height="900" loading="lazy">
-        <figcaption>Frente a la Facultad de Filosofía de Split, donde estudié croata en 2025.</figcaption>
-      </figure>
-      <div class="about-text">
-        <div>
-          <span class="eyebrow">Quién soy</span>
-          <h2>Hola, soy Lory Guic.</h2>
-          <p>Soy chilena-croata, nieta de un croata nacido en Milna, en la isla de Brač, que emigró a Chile. En 2025 recibí una beca del Estado croata y estudié lengua y cultura croatas en la Universidad de Split.</p>
-          <p>Creé Croacia Lovers para compartir lo que aprendí con quienes, como yo, sienten a Croacia como parte de su historia. Enseño croata a hispanohablantes con clases prácticas, vocabulario y recursos gratuitos, para que puedas comunicarte con confianza.</p>
-          <p>También soy la autora del podcast <b>Aprende Croata con Croacia Lovers</b>, en <a href="https://open.spotify.com/show/5lihqqVQ45qkGrUpDNmEb3" target="_blank" rel="noopener">Spotify</a> y <a href="https://www.amazon.com/dp/B0GJV126QT" target="_blank" rel="noopener">Amazon</a>, y de los libros que ves en esta página. <a style="color: var(--red); font-weight: 600" href="/lorianne-guic/">Lorianne Guic, escritora →</a></p>
-        </div>
-        <dl class="coord">
-          <div class="row"><dt>Raíces</dt><dd>Milna, isla de Brač<small>43,33° N · 16,45° E</small></dd></div>
-          <div class="row"><dt>Estudios</dt><dd>Lengua y cultura croatas<small>Facultad de Filosofía, Universidad de Split · 2025</small></dd></div>
-          <div class="row"><dt>Desde</dt><dd>Santiago de Chile<small>Clases en español para Latinoamérica y España</small></dd></div>
-        </dl>
       </div>
     </div>
   </section>
