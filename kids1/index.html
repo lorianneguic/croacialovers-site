@@ -91,7 +91,7 @@ const im=(w,q)=>`<img src="img/${w[0]}.webp" alt="${q?'':w[2]}" width="440" heig
 // un solo reproductor: asi el celular permite todos los sonidos despues del primer toque
 function di(k,fin){const m=++turno;au.pause();au.src='audio/'+k+'.mp3';let ya=0;const f=()=>{if(ya||m!=turno)return;ya=1;fin&&fin()};au.onended=f;au.onerror=()=>setTimeout(f,500);setTimeout(f,6000);const p=au.play();p&&p.catch(()=>setTimeout(f,900))}
 function calla(){turno++;au.pause()}
-const bravo=()=>['_bravo','_super','_odlicno'][Math.random()*3|0];
+const BR=[['_bravo-es','¡Bravo!'],['_muybien','¡Muy bien!'],['_excelente','¡Excelente!']],bravo=()=>BR[Math.random()*3|0];
 const precarga=ws=>ws.forEach(w=>{new Image().src='img/'+w[0]+'.webp'});
 const ESPERA=(ms,f)=>{const m=turno;setTimeout(()=>{if(m==turno)f()},ms)};
 
@@ -119,7 +119,7 @@ function escucha(z,t){z.innerHTML=`<button class="todo" id="td">Escuchar todas</
  td.onclick=()=>{if(sig){para();calla();bs.forEach(b=>b.classList.remove('suena'));return}sig=1;td.textContent='Parar';toca(0,1)}}
 
 const estrellas=(r,n)=>`<div class="est" role="img" aria-label="${r.filter(x=>x).length} estrellas">${Array.from({length:n},(_,i)=>`<svg viewBox="0 0 24 24" class="${r[i]===undefined?'':r[i]?'si':'no'}">${ES}</svg>`).join('')}</div>`;
-function final(z,t,r,n){di(bravo());const k=r.filter(x=>x).length;z.innerHTML=`<div class="jg"><div class="fin"><img src="img/portada.webp" alt=""><h3>${k>=n*.8?'Odlično!':k>=n*.5?'Super!':'Bravo!'}</h3>${estrellas(r,n)}<p>${k==n?'¡Todas a la primera!':`¡Ganaste ${k} estrella${k==1?'':'s'}!`}</p><button class="bt" id="ot">Jugar otra vez</button><button class="bt b" id="in">Otro tema</button></div></div>`;document.getElementById('ot').onclick=()=>abre(t,modo);document.getElementById('in').onclick=inicio;scrollTo({top:0,behavior:'smooth'})}
+function final(z,t,r,n){const k=r.filter(x=>x).length,fe=BR[k>=n*.8?2:k>=n*.5?1:0];di(fe[0]);z.innerHTML=`<div class="jg"><div class="fin"><img src="img/portada.webp" alt=""><h3>${fe[1]}</h3>${estrellas(r,n)}<p>${k==n?'¡Todas a la primera!':`¡Ganaste ${k} estrella${k==1?'':'s'}!`}</p><button class="bt" id="ot">Jugar otra vez</button><button class="bt b" id="in">Otro tema</button></div></div>`;document.getElementById('ot').onclick=()=>abre(t,modo);document.getElementById('in').onclick=inicio;scrollTo({top:0,behavior:'smooth'})}
 // opciones del mismo tema; en el desafio, de cualquiera
 const conOpc=(t,w,n)=>mez([w,...mez(t.w.filter(x=>x!=w)).slice(0,n-1)]);
 const meses=t=>t.i==11||t.i==12, esMes=w=>T[10].w.includes(w)||T[11].w.includes(w);
@@ -129,16 +129,16 @@ function cual(z,t){const q=mez(t.w).slice(0,Math.min(8,t.w.length)),r=[];let i=0
   z.innerHTML=`<div class="jg">${estrellas(r,q.length)}<button class="oir" aria-label="Escuchar otra vez">${sv('oir')}<span lang="hr">${w[1]}</span></button><div class="o4">${op.map((o,j)=>`<button class="p" data-j="${j}">${im(o,0)}${esMes(o)?`<span class="es">${o[2]}</span>`:''}</button>`).join('')}</div><div class="msg" aria-live="polite"></div></div>`;
   const msg=z.querySelector('.msg');z.querySelector('.oir').onclick=()=>{if(!listo)di(w[0])};
   z.querySelectorAll('.p').forEach(b=>b.onclick=()=>{if(listo||b.classList.contains('mal'))return;
-   if(op[b.dataset.j]==w){listo=1;b.classList.add('bien');r.push(!falla);msg.textContent='Bravo!';z.querySelector('.est').outerHTML=estrellas(r,q.length);di(w[0],()=>di(bravo(),()=>ESPERA(350,()=>{++i<q.length?pinta():final(z,t,r,q.length)})))}
-   else{falla=1;b.classList.add('mal');di('_opet',()=>ESPERA(150,()=>di(w[0])))}});di(w[0])};pinta()}
+   if(op[b.dataset.j]==w){listo=1;b.classList.add('bien');r.push(!falla);const fe=bravo();msg.textContent=fe[1];z.querySelector('.est').outerHTML=estrellas(r,q.length);di(w[0],()=>di(fe[0],()=>ESPERA(350,()=>{++i<q.length?pinta():final(z,t,r,q.length)})))}
+   else{falla=1;b.classList.add('mal');di('_otravez',()=>ESPERA(150,()=>di(w[0])))}});di(w[0])};pinta()}
 
 function lee(z,t){const q=mez(t.w).slice(0,Math.min(8,t.w.length)),r=[];let i=0;precarga(q);
  const pinta=()=>{const w=q[i],op=conOpc(t,w,3);let falla=0,listo=0;
   z.innerHTML=`<div class="jg">${estrellas(r,q.length)}<div class="gr">${im(w,0)}</div>${esMes(w)?`<p style="font-size:22px;margin-bottom:10px">${w[2]}</p>`:''}<div class="pal">${op.map((o,j)=>`<button class="pl" lang="hr" data-j="${j}">${o[1]}</button>`).join('')}</div><div class="msg" aria-live="polite"></div></div>`;
   const msg=z.querySelector('.msg');
   z.querySelectorAll('.pl').forEach(b=>b.onclick=()=>{if(listo||b.classList.contains('mal'))return;const o=op[b.dataset.j];
-   if(o==w){listo=1;b.classList.add('bien');r.push(!falla);msg.textContent='Bravo!';z.querySelector('.est').outerHTML=estrellas(r,q.length);di(w[0],()=>di(bravo(),()=>ESPERA(350,()=>{++i<q.length?pinta():final(z,t,r,q.length)})))}
-   else{falla=1;b.classList.add('mal');di(o[0],()=>ESPERA(200,()=>di('_opet')))}})};pinta()}
+   if(o==w){listo=1;b.classList.add('bien');r.push(!falla);const fe=bravo();msg.textContent=fe[1];z.querySelector('.est').outerHTML=estrellas(r,q.length);di(w[0],()=>di(fe[0],()=>ESPERA(350,()=>{++i<q.length?pinta():final(z,t,r,q.length)})))}
+   else{falla=1;b.classList.add('mal');di(o[0],()=>ESPERA(200,()=>di('_otravez')))}})};pinta()}
 
 function memoria(z,t){const n=Math.min(6,t.w.length),q=mez(t.w).slice(0,n),c=mez([...q,...q]);precarga(q);let a=[],h=0,tr=0,bl=0;
  z.innerHTML=`<div class="jg" style="max-width:none"><p style="margin-bottom:12px">Encuentra las parejas iguales</p><div class="mem">${c.map((w,i)=>`<button class="c" data-i="${i}" aria-label="Carta ${i+1}">${im(w,1)}<svg viewBox="0 0 24 24">${ES}</svg></button>`).join('')}</div></div>`;
