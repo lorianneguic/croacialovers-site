@@ -406,36 +406,32 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .cap-gift ul { margin:8px 0 0; padding:0; list-style:none; display:grid; gap:4px; }
 /* diccionario destacado */
 .dic { background:#fff; padding-block:clamp(26px,4vw,44px); border-bottom:1px solid var(--line); }
-.giftband { position: relative; overflow: hidden; color: #fff; padding-block: clamp(48px, 8vw, 100px);
-  background:
-    radial-gradient(circle at 8% 20%, rgba(255,255,255,.55) 0 2px, transparent 3px),
-    radial-gradient(circle at 22% 70%, rgba(255,255,255,.4) 0 1.5px, transparent 2.5px),
-    radial-gradient(circle at 37% 35%, rgba(255,255,255,.5) 0 2px, transparent 3px),
-    radial-gradient(circle at 55% 85%, rgba(255,255,255,.35) 0 1.5px, transparent 2.5px),
-    radial-gradient(circle at 68% 15%, rgba(255,255,255,.5) 0 2px, transparent 3px),
-    radial-gradient(circle at 83% 60%, rgba(255,255,255,.4) 0 1.5px, transparent 2.5px),
-    radial-gradient(circle at 94% 30%, rgba(255,255,255,.55) 0 2px, transparent 3px),
-    linear-gradient(135deg, #0f4d32, #0a3a26 60%, #7a0f1f);
-  background-size: 260px 200px, 300px 240px, 220px 260px, 280px 220px, 240px 200px, 320px 260px, 260px 240px, 100% 100%; }
-.giftband::before, .giftband::after { content: "❄"; position: absolute; color: rgba(255,255,255,.12); font-size: 9rem; line-height: 1; pointer-events: none; }
-.giftband::before { top: -30px; left: -20px; }
-.giftband::after { bottom: -40px; right: 4%; font-size: 7rem; }
-.gb-in { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
-.gb-eye { display: inline-block; background: #d4a72c; color: #2b1416; font-family: var(--display); font-weight: 800; font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; padding: 8px 18px; border-radius: 999px; }
-.gb-txt h2 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 16px 0 16px; }
-.gb-txt h2 em { font-style: normal; color: #ffd666; }
-.gb-txt p { margin: 0; color: #e3f1e8; font-size: clamp(1.1rem, 1.8vw, 1.3rem); }
-.gb-txt p b { color: #fff; }
-.gb-deco { font-size: 2.2rem; letter-spacing: .3em; margin-top: 14px; }
-.gb-books { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 28px); }
-.gb-book { position: relative; display: grid; gap: 2px; background: #fff; border: 3px solid #d4a72c; border-radius: 16px; padding: 12px 12px 18px; text-decoration: none; color: var(--ink); box-shadow: 0 22px 40px -22px rgba(0,0,0,.7); transition: transform .2s; min-width: 0; }
-.gb-book::before { content: "🎀"; position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-size: 2.4rem; }
-.gb-book:hover { transform: translateY(-4px) rotate(-1deg); }
-.gb-book img { display: block; width: 100%; height: auto; border-radius: 8px; margin-bottom: 8px; }
-.gb-lang { font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
-.gb-name { font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
-.gb-price { font-weight: 800; color: #0f4d32; font-size: 1.15rem; }
-@media (max-width: 760px) { .gb-in { grid-template-columns: 1fr; text-align: center; } .gb-books { max-width: 520px; margin: 12px auto 0; } }
+/* tienda de libros, primero después de la autora */
+.shop { background: linear-gradient(180deg, #eaf4fd, #f7f8fa 60%); padding-block: clamp(36px, 6vw, 64px); border-bottom: 1px solid var(--line); }
+.shop-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.shop-head h2 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); font-weight: 800; letter-spacing: -.025em; color: #13306b; margin: 6px 0 4px; }
+.shop-head p { margin: 0; color: var(--ink-soft); max-width: 36rem; }
+.shop-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 18px; }
+.shop-tabs button { font: inherit; font-weight: 700; font-size: .95rem; padding: 9px 16px; border-radius: 999px; border: 1px solid #cfd8e6; background: #fff; color: #13306b; cursor: pointer; }
+.shop-tabs button[aria-pressed="true"] { background: #13306b; color: #fff; border-color: #13306b; }
+.shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.shop-card { display: grid; grid-template-rows: auto 1fr; background: #fff; border: 1px solid #e3e6ea; border-radius: 14px; overflow: hidden; box-shadow: 0 14px 30px -24px rgba(19,48,107,.6); }
+.shop-card[hidden] { display: none; }
+.shop-cv { display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, #dcecf9, #f3f7fc); padding: 18px; aspect-ratio: 1 / 1; }
+.shop-cv img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 5px; box-shadow: 0 12px 24px -12px rgba(0,0,0,.5); transition: transform .2s; }
+.shop-card:hover .shop-cv img { transform: translateY(-4px) rotate(-1deg); }
+.shop-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 18px; }
+.shop-tag { align-self: flex-start; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; }
+.shop-tag.ad { background: #eaf1fb; color: #13306b; }
+.shop-tag.kid { background: #fff1d6; color: #a35a00; }
+.shop-body h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.25; }
+.shop-body p { margin: 0 0 10px; color: var(--ink-soft); font-size: .92rem; }
+.shop-buy { margin-top: auto; white-space: nowrap; font-size: .95rem; display: inline-flex; justify-content: center; align-items: center; gap: 8px; background: var(--red); color: #fff; font-weight: 700; text-decoration: none; padding: 11px 16px; border-radius: 10px; box-shadow: 0 8px 18px -10px rgba(200,16,46,.7); }
+.shop-buy:hover { filter: brightness(1.08); }
+.shop-more { margin-top: 18px; text-align: center; }
+.shop-more a { color: #13306b; font-weight: 700; }
+@media (max-width: 960px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .shop-buy { white-space: normal; text-align: center; font-size: .85rem; padding: 9px 8px; } .shop-cv { padding: 10px; } .shop-body { padding: 10px 12px 14px; } .shop-body h3 { font-size: 1rem; } .shop-body p { display: none; } }
 .dic-in { display:grid; grid-template-columns:minmax(180px,280px) 1fr; gap:clamp(20px,4vw,48px); align-items:center; }
 .dic-cv { position:relative; display:block; border-radius:16px; overflow:hidden; box-shadow:0 22px 44px -22px rgba(0,0,0,.55); transition:transform .2s; }
 .dic-cv:hover { transform:translateY(-4px) rotate(-1deg); }
@@ -494,20 +490,64 @@ img.flag { display: inline-block; width: 1em; height: 1em; vertical-align: -.12e
       <div class="ctas"><a class="btn primary" href="https://www.youtube.com/@croacia_lovers" target="_blank" rel="me noopener">Ver el canal de YouTube</a><a class="btn ghost" href="https://www.amazon.com/author/lorianneguic" target="_blank" rel="me noopener">Ver mis libros en Amazon</a></div>
     </div>
   </section>
-  <section class="giftband" id="regalo" aria-label="Regala un libro de croata">
-    <div class="wrap gb-in">
-      <div class="gb-txt">
-        <span class="gb-eye">🎄 Regalo de Navidad</span>
-        <h2>Esta Navidad, regala a los descendientes croatas <em>un libro del idioma de sus ancestros</em></h2>
-        <p>Para hijos, nietos, sobrinos o amigos con raíces croatas: un libro impreso para aprender croata desde cero, con ejercicios, soluciones y juegos con audio. Disponible en <b>español</b> y en <b>inglés</b>.</p>
-        <div class="gb-deco" aria-hidden="true">🎄⭐🎁</div>
+  <section class="shop" id="libros-tienda" aria-label="Libros para aprender croata">
+    <div class="wrap">
+      <div class="shop-head">
+        <div>
+          <span class="eyebrow">Mis libros</span>
+          <h2>Libros para aprender croata</h2>
+          <p>Para adultos y para niños, en español y en inglés. Libros impresos con audio y juegos gratis en esta web.</p>
+        </div>
       </div>
-      <div class="gb-books">
-        <a class="gb-book" href="/libros/aprende-croata-capitulo-1/"><img src="libros/aprende-croata-capitulo-1/portada.webp" alt="Portada del libro Aprende Croata fácil, Capítulo 1, versión en español" width="600" height="857"><span class="gb-lang">Versión en español</span><span class="gb-name">Aprende Croata fácil</span><span class="gb-price">US$15,99</span></a>
-        <a class="gb-book" href="/libros/learn-croatian-book-1/"><img src="libros/learn-croatian-book-1/cover.webp" alt="Portada del libro Learn Croatian for Beginners, Book 1, versión en inglés" width="600" height="857"><span class="gb-lang">Versión en inglés</span><span class="gb-name">Learn Croatian for Beginners</span><span class="gb-price">US$15,99</span></a>
+      <div class="shop-tabs" role="group" aria-label="Filtrar libros">
+        <button type="button" data-f="all" aria-pressed="true">📚 Todos</button>
+        <button type="button" data-f="adultos" aria-pressed="false">🧑 Para adultos</button>
+        <button type="button" data-f="ninos" aria-pressed="false">🧒 Para niños</button>
       </div>
+      <div class="shop-grid" id="shop-grid">
+        <article class="shop-card" data-t="adultos">
+          <a class="shop-cv" href="/libros/aprende-croata-capitulo-1/"><img src="libros/aprende-croata-capitulo-1/portada.webp" alt="Portada del libro Aprende Croata fácil, Capítulo 1" width="600" height="857"></a>
+          <div class="shop-body">
+            <span class="shop-tag ad">Adultos · Español</span>
+            <h3>Aprende Croata fácil – Capítulo 1</h3>
+            <p>Croata desde cero, explicado en español, con ejercicios y juegos con audio.</p>
+            <a class="shop-buy" href="https://www.amazon.com/dp/B0HR656DRZ" target="_blank" rel="noopener">🛒 Comprar en Amazon</a>
+          </div>
+        </article>
+        <article class="shop-card" data-t="adultos">
+          <a class="shop-cv" href="/libros/learn-croatian-book-1/"><img src="libros/learn-croatian-book-1/cover.webp" alt="Portada del libro Learn Croatian for Beginners, Book 1" width="600" height="857"></a>
+          <div class="shop-body">
+            <span class="shop-tag ad">Adultos · English</span>
+            <h3>Learn Croatian for Beginners – Book 1</h3>
+            <p>La versión en inglés, ideal para familias que hablan inglés.</p>
+            <a class="shop-buy" href="https://www.amazon.com/dp/B0HTM5GQS5" target="_blank" rel="noopener">🛒 Comprar en Amazon</a>
+          </div>
+        </article>
+        <article class="shop-card" data-t="ninos">
+          <span class="shop-cv"><img src="libros/portada-100-palabras.webp" alt="Portada del libro Mis primeras 100 palabras, Croata–Español" width="592" height="600" loading="lazy"></span>
+          <div class="shop-body">
+            <span class="shop-tag kid">Niños 3-8 · Español</span>
+            <h3>Mis primeras 100 palabras: Croata–Español</h3>
+            <p>Libro bilingüe ilustrado para sus primeras palabras en croata.</p>
+            <a class="shop-buy" href="https://www.amazon.com/s?k=9798156280582" target="_blank" rel="noopener">🛒 Comprar en Amazon</a>
+          </div>
+        </article>
+        <article class="shop-card" data-t="ninos">
+          <span class="shop-cv"><img src="libros/cover-100-words.webp" alt="Portada del libro My First 100 Words, Croatian–English" width="592" height="600" loading="lazy"></span>
+          <div class="shop-body">
+            <span class="shop-tag kid">Niños 3-8 · English</span>
+            <h3>My First 100 Words: Croatian–English</h3>
+            <p>La versión en inglés del libro ilustrado de 100 palabras.</p>
+            <a class="shop-buy" href="https://www.amazon.com/s?k=9798156425518" target="_blank" rel="noopener">🛒 Comprar en Amazon</a>
+          </div>
+        </article>
+      </div>
+      <p class="shop-more"><a href="/libros/">Ver todos los libros →</a></p>
     </div>
   </section>
+  <script>
+  (function(){var b=document.querySelectorAll('.shop-tabs button'),c=document.querySelectorAll('#shop-grid .shop-card');b.forEach(function(x){x.addEventListener('click',function(){var f=x.getAttribute('data-f');b.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});c.forEach(function(k){k.hidden=!(f==='all'||k.getAttribute('data-t')===f)})})})})();
+  </script>
 
   <div class="wrap hero">
     <div>
